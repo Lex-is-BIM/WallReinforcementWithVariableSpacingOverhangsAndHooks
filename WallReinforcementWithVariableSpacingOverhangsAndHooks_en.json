@@ -1,0 +1,866 @@
+{
+  "metadata": {
+    "defaultName": "Wall reinforcement with variable spacing, overhangs and U-shaped rebars with hooks",
+    "description": "Variable spacing (zoned row), various overhang shapes, U-shaped edge reinforcement rebars with anchor hooks",
+    "version": "1.0.0",
+    "author": "Renga Software"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "General",
+      "params": [
+        {
+          "name": "UseEdgeReinforcement",
+          "text": "Edge reinforcement with U-shaped ties",
+          "type": "Boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "ClearCover",
+      "text": "Clear cover",
+      "params": [
+        {
+          "name": "ClearCoverInner",
+          "text": "Inner",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverOuter",
+          "text": "Outer",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverLeft",
+          "text": "Left",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverRight",
+          "text": "Right",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverTop",
+          "text": "Top",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverBottom",
+          "text": "Bottom",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverOpenings",
+          "text": "Openings",
+          "type": "Length",
+          "default": 25,
+          "min": 0,
+          "max": 1000
+        }
+      ]
+    },
+    {
+      "name": "LongitudinalRebar",
+      "text": "Longitudinal rebar",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Rebar style",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Step",
+          "type": "Length",
+          "default": 200,
+          "min": 50,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "TransverseStartZone",
+      "text": "Transverse rebar - start zone",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Rebar style",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Step",
+          "type": "Length",
+          "default": 100,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "ZoneSize",
+          "text": "Zone size",
+          "type": "Length",
+          "default": 1000,
+          "min": 100,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Bend radius factor, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "OuterTopOverhang1",
+          "text": "Outer layer - overhang 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterTopOverhang2",
+          "text": "Outer layer - overhang 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterUseBend",
+          "text": "Outer layer - L-shaped bend",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterBendLength1",
+          "text": "Outer layer - bend length 1",
+          "type": "Length",
+          "default": 800,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendLength2",
+          "text": "Outer layer - bend length 2",
+          "type": "Length",
+          "default": 1200,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendAngle",
+          "text": "Outer layer - bend direction",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "Inward" },
+            { "key": "180", "text": "Outward" }
+          ]
+        },
+        {
+          "name": "OuterUseHook",
+          "text": "Outer layer - anchor hook",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterHookAngle",
+          "text": "Outer layer - hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "OuterHookLength",
+          "text": "Outer layer - hook length",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "OuterHookRotation",
+          "text": "Outer layer - hook rotation",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "InnerTopOverhang1",
+          "text": "Inner layer - overhang 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerTopOverhang2",
+          "text": "Inner layer - overhang 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerUseBend",
+          "text": "Inner layer - L-shaped bend",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerBendLength1",
+          "text": "Inner layer - bend length 1",
+          "type": "Length",
+          "default": 800,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendLength2",
+          "text": "Inner layer - bend length 2",
+          "type": "Length",
+          "default": 1200,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendAngle",
+          "text": "Inner layer - bend direction",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "Inward" },
+            { "key": "180", "text": "Outward" }
+          ]
+        },
+        {
+          "name": "InnerUseHook",
+          "text": "Inner layer - anchor hook",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerHookAngle",
+          "text": "Inner layer - hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "InnerHookLength",
+          "text": "Inner layer - hook length",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "InnerHookRotation",
+          "text": "Inner layer - hook rotation",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransverseMainZone",
+      "text": "Transverse rebar - main zone",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Rebar style",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Step",
+          "type": "Length",
+          "default": 250,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Bend radius factor, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "OuterTopOverhang1",
+          "text": "Outer layer - overhang 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterTopOverhang2",
+          "text": "Outer layer - overhang 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterUseBend",
+          "text": "Outer layer - L-shaped bend",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterBendLength1",
+          "text": "Outer layer - bend length 1",
+          "type": "Length",
+          "default": 600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendLength2",
+          "text": "Outer layer - bend length 2",
+          "type": "Length",
+          "default": 900,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendAngle",
+          "text": "Outer layer - bend direction",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "Inward" },
+            { "key": "180", "text": "Outward" }
+          ]
+        },
+        {
+          "name": "OuterUseHook",
+          "text": "Outer layer - anchor hook",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterHookAngle",
+          "text": "Outer layer - hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "OuterHookLength",
+          "text": "Outer layer - hook length",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "OuterHookRotation",
+          "text": "Outer layer - hook rotation",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "InnerTopOverhang1",
+          "text": "Inner layer - overhang 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerTopOverhang2",
+          "text": "Inner layer - overhang 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerUseBend",
+          "text": "Inner layer - L-shaped bend",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerBendLength1",
+          "text": "Inner layer - bend length 1",
+          "type": "Length",
+          "default": 600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendLength2",
+          "text": "Inner layer - bend length 2",
+          "type": "Length",
+          "default": 900,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendAngle",
+          "text": "Inner layer - bend direction",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "Inward" },
+            { "key": "180", "text": "Outward" }
+          ]
+        },
+        {
+          "name": "InnerUseHook",
+          "text": "Inner layer - anchor hook",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerHookAngle",
+          "text": "Inner layer - hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "InnerHookLength",
+          "text": "Inner layer - hook length",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "InnerHookRotation",
+          "text": "Inner layer - hook rotation",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransverseEndZone",
+      "text": "Transverse rebar - end zone",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Rebar style",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Step",
+          "type": "Length",
+          "default": 150,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "ZoneSize",
+          "text": "Zone size",
+          "type": "Length",
+          "default": 1600,
+          "min": 100,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Bend radius factor, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "OuterTopOverhang1",
+          "text": "Outer layer - overhang 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterTopOverhang2",
+          "text": "Outer layer - overhang 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterUseBend",
+          "text": "Outer layer - L-shaped bend",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterBendLength1",
+          "text": "Outer layer - bend length 1",
+          "type": "Length",
+          "default": 1100,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendLength2",
+          "text": "Outer layer - bend length 2",
+          "type": "Length",
+          "default": 1600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendAngle",
+          "text": "Outer layer - bend direction",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "Inward" },
+            { "key": "180", "text": "Outward" }
+          ]
+        },
+        {
+          "name": "OuterUseHook",
+          "text": "Outer layer - anchor hook",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterHookAngle",
+          "text": "Outer layer - hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "OuterHookLength",
+          "text": "Outer layer - hook length",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "OuterHookRotation",
+          "text": "Outer layer - hook rotation",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "InnerTopOverhang1",
+          "text": "Inner layer - overhang 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerTopOverhang2",
+          "text": "Inner layer - overhang 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerUseBend",
+          "text": "Inner layer - L-shaped bend",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerBendLength1",
+          "text": "Inner layer - bend length 1",
+          "type": "Length",
+          "default": 1100,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendLength2",
+          "text": "Inner layer - bend length 2",
+          "type": "Length",
+          "default": 1600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendAngle",
+          "text": "Inner layer - bend direction",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "Inward" },
+            { "key": "180", "text": "Outward" }
+          ]
+        },
+        {
+          "name": "InnerUseHook",
+          "text": "Inner layer - anchor hook",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerHookAngle",
+          "text": "Inner layer - hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "InnerHookLength",
+          "text": "Inner layer - hook length",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "InnerHookRotation",
+          "text": "Inner layer - hook rotation",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CShapedFixator",
+      "text": "C-shaped fixators",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Fixator rebar style",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "LegLength",
+          "text": "Leg length",
+          "type": "Length",
+          "default": 15,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "name": "HorizontalStep",
+          "text": "Horizontal step (cells)",
+          "type": "Integer",
+          "default": 2,
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "VerticalStep",
+          "text": "Vertical step (cells)",
+          "type": "Integer",
+          "default": 2,
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "UseChessOrder",
+          "text": "Use chess order",
+          "type": "Boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "EdgeReinforcement",
+      "text": "Edge reinforcement",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Tie rebar style",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "LegLength",
+          "text": "Leg length",
+          "type": "Length",
+          "default": 200,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "Step",
+          "text": "Step",
+          "type": "Length",
+          "default": 200,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Bend radius factor, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "LeftUseHook",
+          "text": "Left hook",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "LeftHookLength",
+          "text": "Left hook length",
+          "type": "Length",
+          "default": 100,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "LeftHookAngle",
+          "text": "Left hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "LeftHookRotation",
+          "text": "Left hook rotation",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "RightUseHook",
+          "text": "Right hook",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "RightHookLength",
+          "text": "Right hook length",
+          "type": "Length",
+          "default": 100,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "RightHookAngle",
+          "text": "Right hook angle",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "RightHookRotation",
+          "text": "Right hook rotation",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,866 @@
+{
+  "metadata": {
+    "defaultName": "Армирование стены с переменным шагом стержней, выпусками и П-образными стержнями с крюками",
+    "description": "Переменный шаг (зонирование), различные формы выпусков, П-образные стержни усиления граней с анкерными крюками",
+    "version": "1.0.0",
+    "author": "Renga Software"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "UseEdgeReinforcement",
+          "text": "Усиление торцов стены П-образными хомутами",
+          "type": "Boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "ClearCover",
+      "text": "Защитный слой",
+      "params": [
+        {
+          "name": "ClearCoverInner",
+          "text": "Внутренний",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverOuter",
+          "text": "Наружный",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverLeft",
+          "text": "Левый",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverRight",
+          "text": "Правый",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverTop",
+          "text": "Верхний",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverBottom",
+          "text": "Нижний",
+          "type": "Length",
+          "default": 20,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "ClearCoverOpenings",
+          "text": "Для проёмов",
+          "type": "Length",
+          "default": 25,
+          "min": 0,
+          "max": 1000
+        }
+      ]
+    },
+    {
+      "name": "LongitudinalRebar",
+      "text": "Продольная арматура",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Стиль арматуры",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Шаг",
+          "type": "Length",
+          "default": 200,
+          "min": 50,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "TransverseStartZone",
+      "text": "Поперечная арматура - начальная зона",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Стиль арматуры",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Шаг",
+          "type": "Length",
+          "default": 100,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "ZoneSize",
+          "text": "Размер зоны",
+          "type": "Length",
+          "default": 1000,
+          "min": 100,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Радиус гибки, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "OuterTopOverhang1",
+          "text": "Наружный ряд - выпуск 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterTopOverhang2",
+          "text": "Наружный ряд - выпуск 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterUseBend",
+          "text": "Наружный ряд - Г-образный отгиб",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterBendLength1",
+          "text": "Наружный ряд - длина отгиба 1",
+          "type": "Length",
+          "default": 800,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendLength2",
+          "text": "Наружный ряд - длина отгиба 2",
+          "type": "Length",
+          "default": 1200,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendAngle",
+          "text": "Наружный ряд - направление отгиба",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "Внутрь" },
+            { "key": "180", "text": "Наружу" }
+          ]
+        },
+        {
+          "name": "OuterUseHook",
+          "text": "Наружный ряд - анкерный крюк",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterHookAngle",
+          "text": "Наружный ряд - угол крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "OuterHookLength",
+          "text": "Наружный ряд - длина крюка",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "OuterHookRotation",
+          "text": "Наружный ряд - поворот крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "InnerTopOverhang1",
+          "text": "Внутренний ряд - выпуск 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerTopOverhang2",
+          "text": "Внутренний ряд - выпуск 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerUseBend",
+          "text": "Внутренний ряд - Г-образный отгиб",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerBendLength1",
+          "text": "Внутренний ряд - длина отгиба 1",
+          "type": "Length",
+          "default": 800,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendLength2",
+          "text": "Внутренний ряд - длина отгиба 2",
+          "type": "Length",
+          "default": 1200,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendAngle",
+          "text": "Внутренний ряд - направление отгиба",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "Внутрь" },
+            { "key": "180", "text": "Наружу" }
+          ]
+        },
+        {
+          "name": "InnerUseHook",
+          "text": "Внутренний ряд - анкерный крюк",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerHookAngle",
+          "text": "Внутренний ряд - угол крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "InnerHookLength",
+          "text": "Внутренний ряд - длина крюка",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "InnerHookRotation",
+          "text": "Внутренний ряд - поворот крюка",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransverseMainZone",
+      "text": "Поперечная арматура - основная зона",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Стиль арматуры",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Шаг",
+          "type": "Length",
+          "default": 250,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Радиус гибки, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "OuterTopOverhang1",
+          "text": "Наружный ряд - выпуск 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterTopOverhang2",
+          "text": "Наружный ряд - выпуск 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterUseBend",
+          "text": "Наружный ряд - Г-образный отгиб",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterBendLength1",
+          "text": "Наружный ряд - длина отгиба 1",
+          "type": "Length",
+          "default": 600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendLength2",
+          "text": "Наружный ряд - длина отгиба 2",
+          "type": "Length",
+          "default": 900,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendAngle",
+          "text": "Наружный ряд - направление отгиба",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "Внутрь" },
+            { "key": "180", "text": "Наружу" }
+          ]
+        },
+        {
+          "name": "OuterUseHook",
+          "text": "Наружный ряд - анкерный крюк",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterHookAngle",
+          "text": "Наружный ряд - угол крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "OuterHookLength",
+          "text": "Наружный ряд - длина крюка",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "OuterHookRotation",
+          "text": "Наружный ряд - поворот крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "InnerTopOverhang1",
+          "text": "Внутренний ряд - выпуск 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerTopOverhang2",
+          "text": "Внутренний ряд - выпуск 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerUseBend",
+          "text": "Внутренний ряд - Г-образный отгиб",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerBendLength1",
+          "text": "Внутренний ряд - длина отгиба 1",
+          "type": "Length",
+          "default": 600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendLength2",
+          "text": "Внутренний ряд - длина отгиба 2",
+          "type": "Length",
+          "default": 900,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendAngle",
+          "text": "Внутренний ряд - направление отгиба",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "Внутрь" },
+            { "key": "180", "text": "Наружу" }
+          ]
+        },
+        {
+          "name": "InnerUseHook",
+          "text": "Внутренний ряд - анкерный крюк",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerHookAngle",
+          "text": "Внутренний ряд - угол крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "InnerHookLength",
+          "text": "Внутренний ряд - длина крюка",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "InnerHookRotation",
+          "text": "Внутренний ряд - поворот крюка",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TransverseEndZone",
+      "text": "Поперечная арматура - конечная зона",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Стиль арматуры",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "Step",
+          "text": "Шаг",
+          "type": "Length",
+          "default": 150,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "ZoneSize",
+          "text": "Размер зоны",
+          "type": "Length",
+          "default": 1600,
+          "min": 100,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Радиус гибки, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "OuterTopOverhang1",
+          "text": "Наружный ряд - выпуск 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterTopOverhang2",
+          "text": "Наружный ряд - выпуск 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterUseBend",
+          "text": "Наружный ряд - Г-образный отгиб",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterBendLength1",
+          "text": "Наружный ряд - длина отгиба 1",
+          "type": "Length",
+          "default": 1100,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendLength2",
+          "text": "Наружный ряд - длина отгиба 2",
+          "type": "Length",
+          "default": 1600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OuterBendAngle",
+          "text": "Наружный ряд - направление отгиба",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "Внутрь" },
+            { "key": "180", "text": "Наружу" }
+          ]
+        },
+        {
+          "name": "OuterUseHook",
+          "text": "Наружный ряд - анкерный крюк",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "OuterHookAngle",
+          "text": "Наружный ряд - угол крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "OuterHookLength",
+          "text": "Наружный ряд - длина крюка",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "OuterHookRotation",
+          "text": "Наружный ряд - поворот крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "InnerTopOverhang1",
+          "text": "Внутренний ряд - выпуск 1",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerTopOverhang2",
+          "text": "Внутренний ряд - выпуск 2",
+          "type": "Length",
+          "default": 30,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerUseBend",
+          "text": "Внутренний ряд - Г-образный отгиб",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerBendLength1",
+          "text": "Внутренний ряд - длина отгиба 1",
+          "type": "Length",
+          "default": 1100,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendLength2",
+          "text": "Внутренний ряд - длина отгиба 2",
+          "type": "Length",
+          "default": 1600,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "InnerBendAngle",
+          "text": "Внутренний ряд - направление отгиба",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "0", "text": "Внутрь" },
+            { "key": "180", "text": "Наружу" }
+          ]
+        },
+        {
+          "name": "InnerUseHook",
+          "text": "Внутренний ряд - анкерный крюк",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "InnerHookAngle",
+          "text": "Внутренний ряд - угол крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "InnerHookLength",
+          "text": "Внутренний ряд - длина крюка",
+          "type": "Length",
+          "default": 150,
+          "min": 20,
+          "max": 10000
+        },
+        {
+          "name": "InnerHookRotation",
+          "text": "Внутренний ряд - поворот крюка",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CShapedFixator",
+      "text": "С-образный фиксатор",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Стиль фиксатора",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "LegLength",
+          "text": "Длина ножки",
+          "type": "Length",
+          "default": 15,
+          "min": 5,
+          "max": 100
+        },
+        {
+          "name": "HorizontalStep",
+          "text": "Шаг по горизонтали (ячейки)",
+          "type": "Integer",
+          "default": 2,
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "VerticalStep",
+          "text": "Шаг по вертикали (ячейки)",
+          "type": "Integer",
+          "default": 2,
+          "min": 1,
+          "max": 10
+        },
+        {
+          "name": "UseChessOrder",
+          "text": "Шахматный порядок",
+          "type": "Boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "EdgeReinforcement",
+      "text": "Усиление торцов",
+      "params": [
+        {
+          "name": "RebarStyleId",
+          "text": "Стиль хомута",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "LegLength",
+          "text": "Длина ножки",
+          "type": "Length",
+          "default": 200,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "Step",
+          "text": "Шаг",
+          "type": "Length",
+          "default": 200,
+          "min": 50,
+          "max": 10000
+        },
+        {
+          "name": "BendingFactor",
+          "text": "Радиус гибки, d",
+          "type": "Real",
+          "default": 1.25,
+          "min": 1.0,
+          "max": 10.0
+        },
+        {
+          "name": "LeftUseHook",
+          "text": "Левый крюк",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "LeftHookLength",
+          "text": "Длина левого крюка",
+          "type": "Length",
+          "default": 100,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "LeftHookAngle",
+          "text": "Угол левого крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "LeftHookRotation",
+          "text": "Поворот левого крюка",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        },
+        {
+          "name": "RightUseHook",
+          "text": "Правый крюк",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "RightHookLength",
+          "text": "Длина правого крюка",
+          "type": "Length",
+          "default": 100,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "RightHookAngle",
+          "text": "Угол правого крюка",
+          "type": "UserEnum",
+          "default": "180",
+          "items": [
+            { "key": "90", "text": "90°" },
+            { "key": "135", "text": "135°" },
+            { "key": "180", "text": "180°" }
+          ]
+        },
+        {
+          "name": "RightHookRotation",
+          "text": "Поворот правого крюка",
+          "type": "UserEnum",
+          "default": "0",
+          "items": [
+            { "key": "0", "text": "0°" },
+            { "key": "90", "text": "90°" },
+            { "key": "180", "text": "180°" },
+            { "key": "270", "text": "270°" }
+          ]
+        }
+      ]
+    }
+  ]
+}
